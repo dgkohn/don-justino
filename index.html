@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Don Justino - Galeria em Movimento</title>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    #custom-cursor {
+      mix-blend-mode: difference;
+      pointer-events: none;
+      will-change: transform, width, height, background;
+      transition: width 0.2s, height 0.2s, background 0.2s, border 0.2s;
+    }
+    @media (max-width: 768px) {
+      #custom-cursor { display: none; }
+    }
+    .reveal-section {
+      opacity: 0;
+      transform: translateY(60px);
+      transition: opacity 0.8s cubic-bezier(.77,0,.18,1), transform 0.8s cubic-bezier(.77,0,.18,1);
+    }
+    .reveal-section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="bg-black text-white font-sans">
+
+  <!-- Navbar -->
+  <header class="fixed top-0 left-0 w-full bg-black/80 backdrop-blur-md z-50">
+    <nav class="container mx-auto flex justify-between items-center p-4">
+      <div class="flex items-center space-x-3">
+        <img src="logo.png" alt="Don Justino" class="h-12 object-contain" />
+      </div>
+      <ul class="hidden md:flex space-x-6 text-sm uppercase">
+        <li><a href="#inicio" class="hover:text-gray-400">Início</a></li>
+        <li><a href="#portfolio" class="hover:text-gray-400">Portfólio</a></li>
+        <li><a href="#servicos" class="hover:text-gray-400">Serviços</a></li>
+        <li><a href="#cursos" class="hover:text-gray-400">Cursos & Mentoria</a></li>
+        <li><a href="#sobre" class="hover:text-gray-400">Sobre</a></li>
+        <li><a href="#contato" class="hover:text-gray-400">Contato</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="inicio" class="h-screen flex flex-col justify-center items-center text-center relative overflow-hidden reveal-section">
+    <!-- Background Video -->
+    <video autoplay loop muted playsinline class="absolute inset-0 w-full h-full object-cover z-0">
+      <source src="https://jago.art/wp-content/uploads/2024/08/Jago_hero.mp4" type="video/mp4" />
+      Seu navegador não suporta vídeo em background.
+    </video>
+    <!-- Gradient Overlay Bottom 25% -->
+    <div class="absolute left-0 bottom-0 w-full h-1/4 z-10 pointer-events-none"
+      style="background: linear-gradient(to top, #000 0%, rgba(0,0,0,0) 100%);"></div>
+    <div class="relative z-10 bg-black/70 p-8 rounded-lg">
+      <img src="banner.png" alt="Don Justino" class="mx-auto mb-6 h-auto rounded-lg shadow-lg" />
+    </div>
+    <a href="#portfolio" class="relative z-10 mt-6 px-6 py-3 bg-white text-black font-bold rounded-lg hover:bg-gray-300 transition">
+      Explorar Portfólio
+    </a>
+  </section>
+
+  <!-- Portfolio Section -->
+  <section id="portfolio" class="py-20 container mx-auto reveal-section">
+    <h2 class="text-3xl font-bold text-center mb-12">Portfólio</h2>
+    <div class="flex flex-row gap-6 justify-center items-center overflow-x-auto">
+      <div class="relative w-64 h-80 rounded-lg overflow-hidden group flex items-center justify-center">
+        <div class="absolute inset-0 bg-center bg-cover transition-transform duration-500 group-hover:scale-110 group-hover:opacity-100 opacity-50" style="background-image: url('desenhos.jpg');"></div>
+        <span class="relative z-10 text-white text-4xl font-extrabold drop-shadow group-hover:text-black transition-colors duration-500">Desenhos</span>
+      </div>
+      <div class="relative w-64 h-80 rounded-lg overflow-hidden group flex items-center justify-center">
+        <div class="absolute inset-0 bg-center bg-cover transition-transform duration-500 group-hover:scale-110 group-hover:opacity-100 opacity-50" style="background-image: url('tatuagens.jpg');"></div>
+        <span class="relative z-10 text-white text-4xl font-extrabold drop-shadow group-hover:text-black transition-colors duration-500">Tatuagens</span>
+      </div>
+      <div class="relative w-64 h-80 rounded-lg overflow-hidden group flex items-center justify-center">
+        <div class="absolute inset-0 bg-center bg-cover transition-transform duration-500 group-hover:scale-110 group-hover:opacity-100 opacity-50" style="background-image: url('artes.jpg');"></div>
+        <span class="relative z-10 text-white text-4xl font-extrabold drop-shadow group-hover:text-black transition-colors duration-500">Sob Medida</span>
+      </div>
+      <div class="relative w-64 h-80 rounded-lg overflow-hidden group flex items-center justify-center">
+        <div class="absolute inset-0 bg-center bg-cover transition-transform duration-500 group-hover:scale-110 group-hover:opacity-100 opacity-50" style="background-image: url('impressoes.jpg');"></div>
+        <span class="relative z-10 text-white text-4xl font-extrabold drop-shadow group-hover:text-black transition-colors duration-500">Impressões</span>
+      </div>
+      <div class="relative w-64 h-80 rounded-lg overflow-hidden group flex items-center justify-center">
+        <div class="absolute inset-0 bg-center bg-cover transition-transform duration-500 group-hover:scale-110 group-hover:opacity-100 opacity-50" style="background-image: url('paineis.jpg');"></div>
+        <span class="relative z-10 text-white text-4xl font-extrabold drop-shadow group-hover:text-black transition-colors duration-500">Painéis</span>
+      </div>
+      <div class="relative w-64 h-80 rounded-lg overflow-hidden group flex items-center justify-center">
+        <div class="absolute inset-0 bg-center bg-cover transition-transform duration-500 group-hover:scale-110 group-hover:opacity-100 opacity-50" style="background-image: url('retratos.jpg');"></div>
+        <span class="relative z-10 text-white text-4xl font-extrabold drop-shadow group-hover:text-black transition-colors duration-500">Retratos</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section id="servicos" class="py-20 bg-gray-900 reveal-section">
+    <div class="container mx-auto">
+      <h2 class="text-3xl font-bold text-center mb-12">Serviços</h2>
+      <ul class="grid md:grid-cols-2 gap-8 text-lg">
+  <li>✔️ Encomendas personalizadas<br><span class="text-base text-gray-400">Crie obras exclusivas sob medida para seu espaço ou ocasião especial.</span></li>
+  <li>✔️ Retratos & Gravuras<br><span class="text-base text-gray-400">Retratos realistas, gravuras artísticas e homenagens personalizadas.</span></li>
+  <li>✔️ Artes sob medida<br><span class="text-base text-gray-400">Projetos artísticos desenvolvidos conforme sua ideia ou necessidade.</span></li>
+  <li>✔️ Tatuagem<br><span class="text-base text-gray-400">Desenhos autorais e aplicação de tatuagens com técnicas de realismo.</span></li>
+  <li>✔️ Painéis para restaurantes/hotéis<br><span class="text-base text-gray-400">Decoração artística de ambientes comerciais e institucionais.</span></li>
+  <li>✔️ Trabalho internacional<br><span class="text-base text-gray-400">Atendimento e envio de obras para clientes em diversos países.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Courses & Mentorship Section -->
+  <section id="cursos" class="py-20 container mx-auto text-center reveal-section">
+    <h2 class="text-3xl font-bold mb-6">Cursos & Mentoria</h2>
+    <p class="max-w-2xl mb-6 mx-auto">
+      Ensino de desenho presencial e online. Cursos em andamento pela Hotmart e coaching personalizado para alunos que
+      buscam evolução artística.
+    </p>
+    <a href="#" class="px-6 py-3 bg-white text-black font-bold rounded-lg hover:bg-gray-300 transition">
+      Saiba mais
+    </a>
+  </section>
+
+  <!-- About Section -->
+  <section id="sobre" class="py-20 bg-gray-900 text-center reveal-section">
+    <h2 class="text-3xl font-bold mb-6">Sobre o Artista</h2>
+    <p class="max-w-2xl mb-6 mx-auto">
+      Don Justino é um artista autodidata do realismo, especialista em foto-realismo e técnicas mistas, 
+      com atuação nacional e internacional.
+    </p>
+  <a href="#" class="mt-8 px-6 py-3 bg-white text-black font-bold rounded-lg hover:bg-gray-300 transition">Conheça</a>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contato" class="py-20 container mx-auto text-center reveal-section">
+    <h2 class="text-3xl font-bold mb-6">Contato</h2>
+    <p class="mb-6">Entre em contato para encomendas, aulas ou colaborações.</p>
+    <a href="mailto:contato@donjustino.com" 
+       class="px-6 py-3 bg-white text-black font-bold rounded-lg hover:bg-gray-300 transition">
+       contato@donjustino.com
+    </a>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-black text-center py-6 text-sm text-gray-500">
+    © 2025 Don Justino – Todos os direitos reservados.
+  </footer>
+
+  <!-- Custom Cursor -->
+  <div id="custom-cursor"></div>
+
+  <script>
+    // Custom Cursor JS
+    const cursor = document.getElementById('custom-cursor');
+    cursor.style.position = 'fixed';
+    cursor.style.top = '0';
+    cursor.style.left = '0';
+    cursor.style.width = '40px';
+    cursor.style.height = '40px';
+    cursor.style.borderRadius = '50%';
+    cursor.style.background = 'rgba(255,255,255,0.15)';
+    cursor.style.pointerEvents = 'none';
+    cursor.style.transform = 'translate(-50%, -50%)';
+    cursor.style.zIndex = '9999';
+    cursor.style.transition = 'width 0.2s, height 0.2s, background 0.2s, border 0.2s';
+
+    document.addEventListener('mousemove', (e) => {
+      cursor.style.left = e.clientX + 'px';
+      cursor.style.top = e.clientY + 'px';
+    });
+
+    // Grow cursor on interactive elements
+    const interactive = 'a, button, input, textarea, .group:hover';
+    document.querySelectorAll(interactive).forEach(el => {
+      el.addEventListener('mouseenter', () => {
+        cursor.style.width = '70px';
+        cursor.style.height = '70px';
+        cursor.style.background = 'rgba(255,255,255,0.25)';
+        cursor.style.border = '2px solid #fff';
+      });
+      el.addEventListener('mouseleave', () => {
+        cursor.style.width = '40px';
+        cursor.style.height = '40px';
+        cursor.style.background = 'rgba(255,255,255,0.15)';
+        cursor.style.border = 'none';
+      });
+    });
+
+    // Smooth scroll for menu links
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+      link.addEventListener('click', function(e) {
+        const targetId = this.getAttribute('href').slice(1);
+        const target = document.getElementById(targetId);
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    // Section reveal on scroll
+    function revealOnScroll() {
+      const reveals = document.querySelectorAll('.reveal-section');
+      const windowHeight = window.innerHeight;
+      reveals.forEach(section => {
+        const sectionTop = section.getBoundingClientRect().top;
+        if (sectionTop < windowHeight - 80) {
+          section.classList.add('visible');
+        } else {
+          section.classList.remove('visible');
+        }
+      });
+    }
+    window.addEventListener('scroll', revealOnScroll);
+    window.addEventListener('resize', revealOnScroll);
+    document.addEventListener('DOMContentLoaded', revealOnScroll);
+  </script>
+</body>
+</html>
